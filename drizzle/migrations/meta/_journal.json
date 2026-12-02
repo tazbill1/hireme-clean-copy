@@ -1,0 +1,685 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793120473796,
+      "tag": "0000_regions_candidates_consent_retention",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793121863382,
+      "tag": "0001_store_scoping_access_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793122377799,
+      "tag": "0002_admin_access_candidates_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793123343067,
+      "tag": "0003_store_job_access_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793123455136,
+      "tag": "0004_fix_jobs_read_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793123945093,
+      "tag": "0005_texting_settings_contacts_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793124099478,
+      "tag": "0006_restrict_sms_opt_out_write_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793134381968,
+      "tag": "0007_email_from_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793137602738,
+      "tag": "0008_screening_questions",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793137623529,
+      "tag": "0009_knockout_failed",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793137933589,
+      "tag": "0010_job_questions_and_public_read_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793140548518,
+      "tag": "0011_offer_letters_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793140859619,
+      "tag": "0012_signature_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793143267038,
+      "tag": "0013_dealership_interview_hours",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793143741458,
+      "tag": "0014_store_calendars",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793145475857,
+      "tag": "0015_store_calendars_member_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793146160411,
+      "tag": "0016_org_invites_calendar_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793147672850,
+      "tag": "0017_messaging_settings_automations",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793148343970,
+      "tag": "0018_applications_ai_paused_at_needs_attention",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793151394986,
+      "tag": "0019_weekly_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793153842453,
+      "tag": "0020_applications_background_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793156423320,
+      "tag": "0021_interview_kits_and_scorecards",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1793160483273,
+      "tag": "0022_applicant_consents_and_adverse_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1793160523862,
+      "tag": "0023_restrict_compliance_record_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1793161117377,
+      "tag": "0024_interview_recording_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1793161272442,
+      "tag": "0025_lock_private_recording_writes",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1793162200878,
+      "tag": "0026_adverse_action_report_copy_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1793199561997,
+      "tag": "0027_platform_admin_only_store_texting",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1793200653620,
+      "tag": "0028_store_scoped_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1793202476522,
+      "tag": "0029_ai_notice_consent_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1793202924662,
+      "tag": "0030_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1793204156536,
+      "tag": "0031_employee_referrals",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1793205409164,
+      "tag": "0032_regional_leaders_read_referrals",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1793207930071,
+      "tag": "0033_referral_tiers_and_drawings",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1793208699851,
+      "tag": "0034_client_applicant_statuses",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1793209427141,
+      "tag": "0035_store_videos",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1793210395405,
+      "tag": "0036_manual_candidates_resumes",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1793210791420,
+      "tag": "0037_applicant_source_channel",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1793211126935,
+      "tag": "0038_recruiting_events_store_qr",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1793211479994,
+      "tag": "0039_status_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1793212073900,
+      "tag": "0040_regional_talent_pool",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1793212516684,
+      "tag": "0041_onboarding_checklists",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1793212942268,
+      "tag": "0042_guard_store_region_change",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1793213224956,
+      "tag": "0043_duplicate_detection_merge",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1793220648726,
+      "tag": "0044_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1793233459496,
+      "tag": "0045_bulk_messaging_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1793233500667,
+      "tag": "0046_bulk_messaging_queue_and_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1793233532549,
+      "tag": "0047_bulk_messaging_skip_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1793235642111,
+      "tag": "0048_recruiting_event_coverage",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1793235691392,
+      "tag": "0049_public_event_coverage_resolution",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1793235880614,
+      "tag": "0050_event_public_store_labels",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1793238809079,
+      "tag": "0051_job_manager_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1793239736811,
+      "tag": "0052_save_applicant_notes_atomically",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1793240079335,
+      "tag": "0053_quick_interview_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1793240106419,
+      "tag": "0054_quick_feedback_json_input",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1793240345277,
+      "tag": "0055_quick_feedback_atomic_timeline",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1793242787399,
+      "tag": "0056_scalable_employee_referrals",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1793302269348,
+      "tag": "0057_careers_video_newsletter",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1793827553947,
+      "tag": "0058_team_member_phone",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1793831764771,
+      "tag": "0059_event_landing_pages_and_visits",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1793831897613,
+      "tag": "0060_event_traffic_scope_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1793892205938,
+      "tag": "0061_referral_simplify_source_spend",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1793901287184,
+      "tag": "0062_add_interview_complete_stage",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1793901308417,
+      "tag": "0063_stage_rules_pool_and_dnh",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1794503710720,
+      "tag": "0064_sms_sender_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1794518546815,
+      "tag": "0065_confirmed_assistant_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1794518603345,
+      "tag": "0066_assistant_action_execution_claim",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1794518970768,
+      "tag": "0067_assistant_action_stale_detail_safeguards",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1794519400874,
+      "tag": "0068_assistant_text_delivery_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1794520742415,
+      "tag": "0069_assistant_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1794520768537,
+      "tag": "0070_assistant_plan_link_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1794522583866,
+      "tag": "0071_assistant_nudges",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1794522855813,
+      "tag": "0072_assistant_nudge_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1794524246374,
+      "tag": "0073_recruiter_reply_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1794524286497,
+      "tag": "0074_reply_ingestion_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1794525417486,
+      "tag": "0075_reply_recruiter_default_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1794529859467,
+      "tag": "0076_hiring_manager_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1794529907803,
+      "tag": "0077_hiring_reminder_safety_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1794530004515,
+      "tag": "0078_hiring_reminder_reply_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1794530130668,
+      "tag": "0079_hiring_reminder_digest_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1794530267438,
+      "tag": "0080_hiring_reminder_reply_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1794530325247,
+      "tag": "0081_hiring_reminder_hr_alert_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1794530397012,
+      "tag": "0082_hiring_reminder_scoped_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1794530800195,
+      "tag": "0083_hiring_reminder_reply_outcome_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1794536121519,
+      "tag": "0084_staff_ask_by_text",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1794536388608,
+      "tag": "0085_staff_sms_confirmation_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1794541204935,
+      "tag": "0086_group_admin_job_managers",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1794585869652,
+      "tag": "0087_division_access_hr_approval_recruiter_holds",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1794588954947,
+      "tag": "0088_org_invites_text_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1794593838158,
+      "tag": "0089_staff_penny_one_time_intro",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1794877702692,
+      "tag": "0090_conversation_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1795442216985,
+      "tag": "0091_job_requirements_and_applicant_ai_fit",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1795449077562,
+      "tag": "0092_merge_duplicate_fill_missing_ai_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1795449123776,
+      "tag": "0093_resume_upload_types_and_preserve_merge_summary",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1795451315117,
+      "tag": "0094_scorecard_interviewers_stage_confirm_bulk_consent",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1795455314439,
+      "tag": "0095_store_local_checklist_hire_date",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1795627883436,
+      "tag": "0096_protect_ai_screening",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, expect, it, vi } from "vitest";
+const { load, respond } = vi.hoisted(() => ({ load: vi.fn(), respond: vi.fn() }));
+vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock("@/lib/org", () => ({ useOrg: () => ({ orgId: "org" }) }));
+vi.mock("@/lib/assistant-nudges.functions", () => ({ askNudges: load, respondAskNudge: respond }));
+import { AskNudges } from "@/components/ask-nudges";
+afterEach(() => { cleanup(); vi.resetAllMocks(); });
+it("Do it creates a proposal but never confirms or executes it", async () => {
+  load.mockResolvedValue({ count: 1, nudges: [{ id: "nudge", message: "QA follow-up" }] });
+  respond.mockResolvedValue({ reply: "Review", actions: [{ actionId: "proposed" }], interviewIds: [] });
+  const onPropose = vi.fn();
+  render(<QueryClientProvider client={new QueryClient()}><AskNudges onPropose={onPropose} /></QueryClientProvider>);
+  const doIt = await screen.findByRole("button", { name: "Do it" });
+  await act(async () => { fireEvent.click(doIt); });
+  await vi.waitFor(() => expect(onPropose).toHaveBeenCalledWith(expect.objectContaining({ actionState: "pending", actions: [{ actionId: "proposed" }] })));
+  expect(respond).toHaveBeenCalledTimes(1);
+  expect(respond).toHaveBeenCalledWith({ data: { orgId: "org", id: "nudge", response: "do" } });
+});
+it("snooze and dismiss never build action cards", async () => {
+  load.mockResolvedValue({ count: 1, nudges: [{ id: "nudge", message: "QA follow-up" }] }); respond.mockResolvedValue({});
+  const onPropose = vi.fn();
+  render(<QueryClientProvider client={new QueryClient()}><AskNudges onPropose={onPropose} /></QueryClientProvider>);
+  const snooze = await screen.findByRole("button", { name: "Snooze 1 day" });
+  await act(async () => { fireEvent.click(snooze); });
+  await vi.waitFor(() => expect(respond).toHaveBeenCalledTimes(1));
+  await vi.waitFor(() => expect(screen.getByRole("button", { name: "Dismiss" })).not.toBeDisabled());
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Dismiss" })); });
+  await vi.waitFor(() => expect(respond).toHaveBeenCalledTimes(2));
+  expect(onPropose).not.toHaveBeenCalled();
+});

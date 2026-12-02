@@ -1,0 +1,17 @@
+CREATE FUNCTION public.guard_staff_sms_action() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN
+ IF TG_OP='INSERT' THEN IF NEW.request_channel NOT IN ('app','sms') THEN RAISE EXCEPTION 'Invalid request channel'; END IF; IF NEW.request_channel='sms' AND (NEW.expires_at IS NULL OR NEW.expires_at>now()+interval '15 minutes') THEN RAISE EXCEPTION 'SMS proposals expire within 15 minutes'; END IF;
+ ELSE IF ROW(NEW.request_channel,NEW.expires_at) IS DISTINCT FROM ROW(OLD.request_channel,OLD.expires_at) THEN RAISE EXCEPTION 'SMS origin and expiry cannot change'; END IF; IF OLD.request_channel='sms' AND OLD.status='proposed' AND NEW.status='confirmed' AND (OLD.expires_at IS NULL OR OLD.expires_at<=now()) THEN RAISE EXCEPTION 'SMS action expired'; END IF; END IF; RETURN NEW; END $$;
+CREATE TRIGGER staff_sms_action_guard BEFORE INSERT OR UPDATE ON public.assistant_actions FOR EACH ROW EXECUTE FUNCTION public.guard_staff_sms_action();
+CREATE UNIQUE INDEX one_staff_sms_pending ON public.assistant_actions(org_id,requested_by) WHERE request_channel='sms' AND status='proposed';
+CREATE FUNCTION public.set_staff_sms_enabled(_org uuid,_uid uuid,_enabled boolean) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+ IF NOT EXISTS(SELECT 1 FROM public.org_members m JOIN public.messaging_settings s ON s.org_id=m.org_id WHERE m.org_id=_org AND m.user_id=_uid AND (NOT _enabled OR (m.sms_phone_verified AND public.norm_phone(m.phone)=public.norm_phone(m.sms_verified_phone) AND (s.mode='practice' OR m.sms_verification_mode='live')))) THEN RAISE EXCEPTION 'Verify your phone first'; END IF;
+ UPDATE public.org_members SET ask_by_text_enabled=_enabled WHERE org_id=_org AND user_id=_uid; END $$;
+REVOKE ALL ON FUNCTION public.set_staff_sms_enabled(uuid,uuid,boolean) FROM PUBLIC,anon,authenticated; GRANT EXECUTE ON FUNCTION public.set_staff_sms_enabled(uuid,uuid,boolean) TO service_role;
+CREATE OR REPLACE FUNCTION public.finish_staff_sms_verification(_org uuid,_uid uuid,_hash text) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE c public.sms_staff_challenges; BEGIN
+ SELECT * INTO c FROM public.sms_staff_challenges WHERE org_id=_org AND user_id=_uid FOR UPDATE;
+ IF c.user_id IS NULL OR c.attempts>=5 OR c.expires_at<=now() THEN RETURN false; END IF;
+ UPDATE public.sms_staff_challenges SET attempts=attempts+1 WHERE org_id=_org AND user_id=_uid;
+ IF c.code_hash<>_hash OR NOT EXISTS(SELECT 1 FROM public.org_members WHERE org_id=_org AND user_id=_uid AND public.norm_phone(phone)=public.norm_phone(c.phone)) OR NOT EXISTS(SELECT 1 FROM public.messaging_settings WHERE org_id=_org AND mode=c.mode) THEN RETURN false; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.sms_service_outbox WHERE org_id=_org AND user_id=_uid AND purpose='staff_verification' AND to_phone=c.phone AND mode=c.mode AND created_at>=c.created_at AND status=CASE WHEN c.mode='live' THEN 'sent' ELSE 'simulated' END) THEN RETURN false; END IF;
+ UPDATE public.org_members SET sms_phone_verified=true,sms_verified_phone=c.phone,sms_verified_at=now(),sms_verification_mode=c.mode WHERE org_id=_org AND user_id=_uid;
+ UPDATE public.sms_staff_challenges SET expires_at=now() WHERE org_id=_org AND user_id=_uid; RETURN true; END $$;

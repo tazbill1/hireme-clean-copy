@@ -1,0 +1,5 @@
+CREATE OR REPLACE FUNCTION public.can_read_event_traffic(_event uuid,_uid uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.recruiting_events e WHERE e.id=_event AND public.can_read_event_scope(e.org_id,e.coverage_mode,e.covered_store_ids,e.region_id,e.store_id,_uid) AND NOT EXISTS(SELECT 1 FROM public.event_scope_stores(e.org_id,e.coverage_mode,e.covered_store_ids,e.region_id,e.store_id) s WHERE NOT public.can_access_store(e.org_id,s,_uid))) $$;
+REVOKE ALL ON FUNCTION public.can_read_event_traffic(uuid,uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.can_read_event_traffic(uuid,uuid) TO authenticated,service_role;
+DROP POLICY IF EXISTS "full scope event traffic" ON public.recruiting_event_visits;
+CREATE POLICY "full scope event traffic" ON public.recruiting_event_visits FOR SELECT TO authenticated USING(public.can_read_event_traffic(event_id,auth.uid()));

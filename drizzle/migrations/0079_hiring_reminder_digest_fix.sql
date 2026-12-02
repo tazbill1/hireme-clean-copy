@@ -1,0 +1,1 @@
+DO $$ DECLARE def text; BEGIN SELECT pg_get_functiondef('public.claim_hiring_reminder(uuid,uuid,timestamptz)'::regprocedure) INTO def; def:=replace(def,'WHERE reminder_id=r.id','WHERE reminder_id=r'); EXECUTE def; END $$;
